@@ -1,0 +1,131 @@
+version: 1
+site:
+  home_url: https://keyscoops.com/
+  engineering_url: https://keyscoops.com/centerIndex/engineeringInfo
+
+pages:
+  login:
+    username:
+      required: true
+      strategies:
+        - {type: placeholder, value: "请输入用户名", exact: true}
+    password:
+      required: true
+      strategies:
+        - {type: placeholder, value: "请输入密码", exact: true}
+    captcha:
+      required: true
+      strategies:
+        - {type: placeholder, value: "请输入图形验证码", exact: true}
+    submit:
+      required: true
+      strategies:
+        - {type: role, role: button, value: "登录", exact: true}
+
+  engineering:
+    top_engineering_tab:
+      required: true
+      strategies:
+        - {type: css, value: "header a:has-text('工程信息'), nav a:has-text('工程信息')"}
+        - {type: text, value: "工程信息", exact: true}
+    advanced_filter:
+      required: true
+      strategies:
+        - {type: css, value: "button.custom-btn:has-text('高级筛选')"}
+        - {type: role, role: button, value: "高级筛选", exact: false}
+    search:
+      required: true
+      strategies:
+        - {type: role, role: button, value: "搜 索", exact: true}
+        - {type: text, value: "搜索", exact: true}
+    selected_conditions:
+      required: true
+      strategies:
+        - {type: text, value: "已选条件", exact: true}
+    project_links:
+      required: true
+      multiple: true
+      strategies:
+        # 项目名由 Vue click 事件打开新标签页，页面上没有可直接读取的 href。
+        - {type: css, value: "tbody.ivu-table-tbody p.project-name"}
+    result_count:
+      required: true
+      strategies:
+        - {type: css, value: "p:has-text('为你找到')"}
+    next_page:
+      required: false
+      strategies:
+        - {type: css, value: ".ivu-page-next:not(.ivu-page-disabled)"}
+
+  advanced_filter:
+    dialog:
+      required: true
+      strategies:
+        - {type: css, value: ".ivu-modal:visible:has(.ivu-modal-header-inner:has-text('高级筛选'))"}
+        - {type: role, role: dialog, value: "高级筛选", exact: false}
+    industry:
+      required: true
+      strategies:
+        - {type: css, value: "input.ivu-checkbox-input[value='35']"}
+        - {type: css, value: "label:has-text('医药') input[type='checkbox']"}
+    subcategory:
+      required: true
+      strategies:
+        - {type: css, value: ".ivu-select-dropdown:visible input.ivu-checkbox-input[value='66']"}
+        - {type: css, value: "input.ivu-checkbox-input[value='66']"}
+        - {type: css, value: "label:has-text('化学原料药及制剂') input[type='checkbox']"}
+    project_version:
+      required: true
+      strategies:
+        - {type: css, value: "label:has-text('最后一个版本') input[type='radio']"}
+    investment_min:
+      required: true
+      strategies:
+        - {type: css, value: "input[placeholder*='大于等于']"}
+        - {type: css, value: ".ivu-modal:visible input[type='text']"}
+    investment_max:
+      required: true
+      strategies:
+        - {type: css, value: "input[placeholder*='小于等于']"}
+        - {type: css, value: ".ivu-modal:visible input[type='text']"}
+    process_route:
+      required: true
+      strategies:
+        - {type: placeholder, value: "请输入工艺路线", exact: true}
+    submit:
+      required: true
+      strategies:
+        - {type: css, value: "button:has-text('搜索')"}
+
+  detail:
+    title:
+      required: true
+      strategies:
+        - {type: css, value: "h1.project-name.copyContent"}
+        - {type: css, value: ".project-title"}
+    contact_section:
+      required: false
+      strategies:
+        - {type: css, value: ".contacts"}
+        - {type: text, value: "联系人", exact: false}
+    contact_items:
+      required: false
+      multiple: true
+      strategies:
+        - {type: css, value: ".contacts-item"}
+    reveal_button:
+      required: false
+      multiple: true
+      strategies:
+        - {type: css, value: ".right .custom-operate:has-text('联系TA')"}
+        - {type: text, value: "联系TA", exact: true}
+        - {type: css, value: "button:has-text('获取联系方式')"}
+        - {type: css, value: "button:has-text('查看联系方式')"}
+        - {type: css, value: "button:has-text('获取未脱敏')"}
+        - {type: css, value: "button:has-text('查看完整')"}
+    contact_dialog:
+      required: false
+      strategies:
+        - {type: css, value: ".ivu-modal-wrap:visible:has(.ivu-modal-header-inner:has-text('联系人'))"}
+        - {type: css, value: ".ivu-modal:visible"}
+        - {type: css, value: ".el-dialog:visible"}
